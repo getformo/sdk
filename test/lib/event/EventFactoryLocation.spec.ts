@@ -105,6 +105,19 @@ describe("EventFactory.getLocation", () => {
     expect(await resolveLocation(factory)).to.equal("MX");
   });
 
+  it("returns 'US' for America/Indiana/Indianapolis and America/Indianapolis", async () => {
+    // Both names were misspelled (Indianapoli) in the map, so they gave ''.
+    stubIntl("America/Indiana/Indianapolis");
+    expect(await resolveLocation(factory)).to.equal("US");
+    stubIntl("America/Indianapolis");
+    expect(await resolveLocation(factory)).to.equal("US");
+  });
+
+  it("returns 'CL' for America/Coyhaique (tzdata 2025b)", async () => {
+    stubIntl("America/Coyhaique");
+    expect(await resolveLocation(factory)).to.equal("CL");
+  });
+
   it("returns '' for an unknown timezone", async () => {
     stubIntl("Mars/Jezero");
     expect(await resolveLocation(factory)).to.equal("");
